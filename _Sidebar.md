@@ -1,7 +1,5 @@
 **Table of Contents**
 
-[Home](./)
-
+[Home](./Home)
 [Installation & Configuration](./Installation-Configuration)
-
 [Using Doctrine](./Doctrine)
