@@ -1,7 +1,9 @@
 **Table of Contents**
 
 - [Home](./Home)
-- [Installation & Configuration](./Installation)
+- [Setup Project](./Setup)
+- [Development](./Development)
+- [Using Twig Templates](./Twig)
 - [Using Doctrine ORM](./Doctrine)
 - [Using Doctrine Migrations](./Migrations)
-- [Sessions](./Sessions)
+- [Using Sessions](./Sessions)
