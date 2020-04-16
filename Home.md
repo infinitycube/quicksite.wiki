@@ -17,9 +17,14 @@ For working with QuickSite scaffolding, you need the following
 
 ### Using QuickSite
 
-- [Setup Project](./Setup)
-- [Development](./Development)
-- [Using Twig Templates](./Twig)
-- [Using Doctrine ORM](./Doctrine)
-- [Using Doctrine Migrations](./Migrations)
-- [Using Sessions](./Sessions)
+[Setup Project](./Setup)
+
+[Development](./Development)
+
+[Using Twig Templates](./Twig)
+
+[Using Doctrine ORM](./Doctrine)
+
+[Using Doctrine Migrations](./Migrations)
+
+[Using Sessions](./Sessions)
