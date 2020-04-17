@@ -1,9 +1,9 @@
 ## Using Twig Templates
 
-To render with Twig, we need to add Twig Middleware to the routes or route groups. By default all routes defined in the `App\Controllers\RoutingController` function `site` (Front End) have twig middleware enabled. If you need use Twig templates on other routes then you should add Twig Middleware.
+To render with Twig, we need to add Twig Middleware to the routes or route groups. By default all routes defined in the `App\Controllers\RoutingController` function `site` (Front End) (File : `./src/Controllers/RoutingController.php`) have twig middleware enabled. If you need use Twig templates on other routes then you should add Twig Middleware.
 
 ```php
-$app->group('/other-route', OtherRouteController::class . ':route')->add($container->get('viewMiddleware'));
+$app->group('/other-route', OtherRouteGroupController::class . ':route')->add($container->get('viewMiddleware'));
 ```
 
 or
