@@ -1,1 +1,1 @@
-(c) 2020 [InfinityCube](https://infinitycu.be/)
+&copy; 2020 - Contents are property of [InfinityCube](https://infinitycu.be/)

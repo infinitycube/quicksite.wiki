@@ -1,4 +1,4 @@
-# Setup Project
+## Setup Project
 
 You can setup your Slim 4 project with QuickSite in a line of command in terminal / command-prompt.
 
@@ -18,6 +18,12 @@ If you are have Docker installed and running, you may start your development ser
 $ docker-compose up
 ```
 
+By running `docker-composer up` you can access 3 containers.
+
+1. Local Host at `http://localhost:8080/`
+2. PhpMyAdmin at `http://localhost:9191` (user name : `user` and password : `secret`)
+3. MySQL Server container (default name `dbserver`, you may SSH in to use mysql commands)
+
 **No Docker**
 
 For those who don't have Docker, you must create a database and assign user access in your local mysql server. Then you need to edit the file
@@ -28,6 +34,8 @@ Now you can start local server
 ```bash
 $ composer start
 ```
+
+Point your browser to `http://localhost:8080/` to view the site.
 
 ### Example Todo App
 

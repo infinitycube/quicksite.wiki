@@ -13,18 +13,13 @@ For working with QuickSite scaffolding, you need the following
 - Skill: Doctrine ORM _(if you use Doctrine)_
 - Composer installed on your machine
 - Docker _(if you need Docker as your server stack)_
-- Apache / Nginx Server _(if you are not using Docker)_
+- MySQL / MariaDB Server _(if you are not using Docker)_
 
 ### Using QuickSite
 
-[Setup Project](./Setup)
-
-[Development](./Development)
-
-[Using Twig Templates](./Twig)
-
-[Using Doctrine ORM](./Doctrine)
-
-[Using Doctrine Migrations](./Migrations)
-
+[Setup Project](./Setup)  
+[Development](./Development)  
+[Using Twig Templates](./Twig)  
+[Using Doctrine ORM](./Doctrine)  
+[Using Doctrine Migrations](./Migrations)  
 [Using Sessions](./Sessions)
