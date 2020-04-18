@@ -17,13 +17,19 @@ $session = $container->get('session');
 To start a session, you need to add the Session Middleware to a Routing Group or a Route.
 
 ```php
-$app->group('/other-route', OtherRouteGroupController::class . ':route')->add($container->get('sessionMiddleware'));
+$app->group(
+        '/other-route',
+        OtherRouteGroupController::class . ':route'
+    )->add($container->get('sessionMiddleware'));
 ```
 
 or
 
 ```php
-app->get('/other-route', OtherRouteController::class . ':route')->add($container->get('sessionMiddleware'));
+app->get(
+        '/other-route',
+        OtherRouteController::class . ':route'
+    )->add($container->get('sessionMiddleware'));
 ```
 
 You may now use the Session Helper within the controller.
