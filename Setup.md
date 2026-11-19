@@ -1,10 +1,12 @@
 ## Setup Project
 
-You can setup your Slim 4 project with QuickSite in a line of command in terminal / command-prompt.
+You can set up your Slim 4 project with QuickSite with one command in a terminal or command prompt.
 
 ```bash
 $ composer create-project infinitycube/quicksite myproject
 ```
+
+Composer also copies `.env.example` to `.env` for you. See [Configuration](./Configuration) for what you can set there.
 
 Go to your project directory
 
@@ -12,24 +14,41 @@ Go to your project directory
 $ cd myproject
 ```
 
-If you are have Docker installed and running, you may start your development server immediately by running.
+### With Docker
+
+If you have Docker installed and running, you can start your development server right away.
 
 ```bash
-$ docker-compose up
+$ docker compose up
 ```
 
-By running `docker-composer up` you can access 3 containers.
+The first run builds a PHP 8.4 image with the `pdo_mysql` and `zip` extensions and Composer, which takes a few minutes. `docker compose up` starts three services:
 
-1. Local Host at `http://localhost:8080/`
-2. PhpMyAdmin at `http://localhost:9191` (user name : `user` and password : `secret`)
-3. MySQL Server container (default name `dbserver`, you may SSH in to use mysql commands)
+1. **site**: the web server at `http://localhost:8080/`
+2. **phpmyadmin**: phpMyAdmin at `http://localhost:9191/` (user name: `user`, password: `secret`)
+3. **db**: a MySQL 8.4 server, also reachable from your machine on port `3306`
 
-**No Docker**
+To open a shell in the web server container while it's running:
 
-For those who don't have Docker, you must create a database and assign user access in your local mysql server. Then you need to edit the file
-`./app/settings.php` look for `db` and give values to `host` `dbname` `port` `user` and `password`
+```bash
+$ docker compose exec site bash
+```
 
-Now you can start local server
+> QuickSite 2.0 uses Docker Compose v2, so the command is `docker compose` (with a space). The old `docker-compose` and `docker exec -it quick_site bash` commands from 1.x no longer apply.
+
+### Without Docker
+
+Without Docker, create a database and a user with access to it on your local MySQL server. Then set the connection details in your `.env` file:
+
+```ini
+DB_HOST=127.0.0.1
+DB_NAME=quick_site
+DB_PORT=3306
+DB_USER=user
+DB_PASSWORD=secret
+```
+
+Now you can start the local server
 
 ```bash
 $ composer start
@@ -39,15 +58,13 @@ Point your browser to `http://localhost:8080/` to view the site.
 
 ### Example Todo App
 
-To make the example todo app working you need to run the migration bundled with this scaffolding.
+To make the example Todo app work, you need to run the migration bundled with this scaffolding.
 
-For those who use Docker, you need to SSH into your docker container while it is running.
+If you use Docker, open a shell in the web server container first; otherwise skip this step.
 
 ```bash
-$ docker exec -it quick_site bash
+$ docker compose exec site bash
 ```
-
-Those who don't use Docker can skip the above step.
 
 Now run the bundled migration.
 
@@ -55,4 +72,14 @@ Now run the bundled migration.
 $ php vendor/bin/doctrine-migrations migrations:migrate
 ```
 
-You may now view the Todo app by pointing your browser to `http://localhost:8080/todo/`
+You can now view the Todo app at `http://localhost:8080/todo/`. It's a Vue 3 app that calls the JSON API at `/api/todos`, which uses Doctrine ORM underneath.
+
+### Run the tests
+
+To check that everything works, run the bundled tests. They don't need a database.
+
+```bash
+$ composer test
+```
+
+See [Testing](./Testing) for more.

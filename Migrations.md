@@ -1,67 +1,97 @@
 ## Using Doctrine Migrations
 
-Doctrine Migrations offer additional functionality on top of the database abstraction layer (DBAL) for versioning your database schema and easily deploying changes to it.
+Doctrine Migrations adds functionality on top of the database abstraction layer (DBAL) for versioning your database schema and deploying changes to it.
 
-When ever you make a change in an existing Entity or you created a new Entity, you need to update the database schema before you use the Entity in your application.
+Whenever you change an existing entity or create a new one, update the database schema before you use the entity in your application.
 
-Doctrine Migrations is pre-bundled with QuickSite. You may use the command-line tools to generate and execute migrations.
+Doctrine Migrations 3 comes with QuickSite. Use its command-line tool to generate and run migrations. It's configured in `migrations.json` and `cli-config.php`:
 
-**For Docker Users**
+- Migrations are saved in `./src/Migrations` with the namespace `App\Migrations`.
+- Executed versions are tracked in the `app_migration_versions` table.
 
-You need to login to bash terminal of the web server container to generate and execute migrations.
+**For Docker users**
+
+Open a shell in the web server container to generate and run migrations.
 
 ```bash
-$ docker exec -it quick_site bash
+$ docker compose exec site bash
+```
+
+You can also run a single command without opening a shell, for example:
+
+```bash
+$ docker compose exec site php vendor/bin/doctrine-migrations migrations:status
 ```
 
 ### Generate a Migration
 
-The following command will generate a new migration file in `./src/Migrations/` directory if there is any difference in schema on Database Server and Entities in `./src/Entity` directory.
+The following command compares the schema on the database server with the entities in `./src/Entity`. If there's any difference, it generates a new migration file in `./src/Migrations/`.
 
 ```bash
 php vendor/bin/doctrine-migrations migrations:diff
 ```
 
-The generated migration file have `up` and `down` functions which is used to **update** or **rollback** the change in database schema.
-
-### Execute Migrations
-
-The command for executing a migration is ...
+To generate an empty migration that you fill in yourself:
 
 ```bash
-php vendor/bin/doctrine-migrations migrations:execute [--up | -- down] [migration-version]
+php vendor/bin/doctrine-migrations migrations:generate
 ```
 
-Migrate upto the latest available migration with the command below.
+The QuickSite console has shortcuts for both: `php quicksite make:migrationdiff` and `php quicksite make:migration`.
+
+Each generated migration file has an `up` method to **apply** the change to the database schema and a `down` method to **roll it back**.
+
+### Run Migrations
+
+Migrate up to the latest available migration with this command:
 
 ```bash
 php vendor/bin/doctrine-migrations migrations:migrate
 ```
 
-To rollback migrations by deleting all tracked versions and insert the one version that exists in the Migrations directory, the following command is used.
+To run or roll back a single migration, pass its full class name:
+
+```bash
+php vendor/bin/doctrine-migrations migrations:execute --up 'App\Migrations\Version20200330225418'
+php vendor/bin/doctrine-migrations migrations:execute --down 'App\Migrations\Version20200330225418'
+```
+
+To migrate to a particular version, use `prev` to go back one migration or `first` to go back before all migrations:
+
+```bash
+php vendor/bin/doctrine-migrations migrations:migrate prev
+```
+
+To delete all tracked versions and record only the single migration in the Migrations directory, use the following command.
 
 ```bash
 php vendor/bin/doctrine-migrations migrations:rollup
 ```
 
-### Other Migration Related Commands
+### Other Migration Commands
 
-To see if the migrations are up to date, you may use the following command.
+To see if the migrations are up to date:
 
 ```bash
 php vendor/bin/doctrine-migrations migrations:up-to-date
 ```
 
-To get the latest migration version...
+To get the latest migration version:
 
 ```bash
 php vendor/bin/doctrine-migrations migrations:latest
 ```
 
-To get whole status on migrations you may use the command below.
+To see the full status of your migrations:
 
 ```bash
 php vendor/bin/doctrine-migrations migrations:status
 ```
 
-To know more about Doctrine Migrations, please visit [Doctrine Migrations Home Page](https://www.doctrine-project.org/projects/migrations.html)
+To list every available migration and whether it has run:
+
+```bash
+php vendor/bin/doctrine-migrations migrations:list
+```
+
+To learn more about Doctrine Migrations, visit the [Doctrine Migrations home page](https://www.doctrine-project.org/projects/migrations.html).

@@ -26,13 +26,15 @@ $app->group(
 or
 
 ```php
-app->get(
+$app->get(
         '/other-route',
         OtherRouteController::class . ':route'
     )->add($container->get('sessionMiddleware'));
 ```
 
-You may now use the Session Helper within the controller.
+The example `/about` page in `RoutingController` uses this middleware to show when you last visited it.
+
+You can now use the Session Helper in your controller.
 
 ```php
 $session = $this->container->get('session');
@@ -56,4 +58,6 @@ You can access a session data with its key,
 $valueFromSession = $session->get('sessionKey');
 ```
 
-You may find more information on [Slim Session Package GitHub Page](https://github.com/bryanjhv/slim-session)
+The session cookie name and lifetime come from `SESSION_NAME`, `SESSION_AUTO_REFRESH` and `SESSION_LIFE`. See [Configuration](./Configuration).
+
+You can find more information on the [Slim Session package GitHub page](https://github.com/bryanjhv/slim-session)
